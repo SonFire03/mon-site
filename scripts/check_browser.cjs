@@ -17,9 +17,9 @@ const fs = require('node:fs');
   await page.screenshot({path:`/tmp/portfolio-${width}.png`,fullPage:true});
  }
  await page.route('https://formspree.io/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
- await page.locator('[name=name]').fill('Test local');await page.locator('[name=email]').fill('test@example.com');await page.locator('[name=message]').fill('Test intercepté : aucun message envoyé.');await page.locator('button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#form-feedback').textContent.includes('Message envoyé'));
+ await page.locator('[name=name]').fill('Test local');await page.locator('[name=email]').fill('test@example.com');await page.locator('[name=message]').fill('Test intercepté : aucun message envoyé.');await page.locator('#contact-form button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#form-feedback').textContent.includes('Message envoyé'));
  await page.unroute('https://formspree.io/**');await page.route('https://formspree.io/**',r=>r.fulfill({status:500,body:'error'}));
- await page.locator('[name=name]').fill('Test local');await page.locator('[name=email]').fill('test@example.com');await page.locator('[name=message]').fill('Test erreur intercepté.');await page.locator('button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#form-feedback').textContent.includes('Erreur'));
+ await page.locator('[name=name]').fill('Test local');await page.locator('[name=email]').fill('test@example.com');await page.locator('[name=message]').fill('Test erreur intercepté.');await page.locator('#contact-form button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#form-feedback').textContent.includes('Erreur'));
  for(const file of ['recruiter.html',...fs.readdirSync('projet').map(x=>`projet/${x}/${x==='certif'?'certifications.html':'index.html'}`)]){
   for(const width of [390,1440]){await page.setViewportSize({width,height:900});await page.goto(base+file);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${file} overflow ${width}`);assert.equal(await page.locator('h1').count(),1,`${file} heading`);}
  }

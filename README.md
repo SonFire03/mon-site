@@ -8,7 +8,7 @@ Portfolio personnel Python, Linux et cybersécurité défensive. Site statique e
 
 ## Design et contenu
 
-Identité technique : graphite, bleu électrique, Archivo Black et IBM Plex Sans. Accueil typographique et portrait rectangulaire, projets en index, surfaces sobres et contrôles angulaires. Thème sombre par défaut et thème clair persistant. Six projets filtrables, captures IronAudit et Sofiane Cloud, parcours, compétences, badges vérifiables et formulaire de contact. Les autres projets présentent leurs étapes sans simuler une interface ni des mesures.
+Portfolio sous forme de terminal interactif : graphite et vert phosphore, IBM Plex Mono et navigation par commandes. `help`, `whoami`, `projects`, `open <projet>`, `skills`, `experience`, `certs`, `contact`, `cv`, `github`, `theme`, `history`, `clear`, `ls`, `pwd`, `echo`. Historique avec ↑/↓ et autocomplétion avec Tab. Les commandes sont interprétées localement dans le navigateur, sans accès au système. Navigation cliquable et contenu statique conservés, y compris sans JavaScript. Six projets filtrables, captures IronAudit et Sofiane Cloud, parcours, compétences, badges vérifiables et formulaire de contact. Les autres projets présentent leurs étapes sans simuler une interface ni des mesures.
 
 Les études de cas et leurs liens sont conservés. Le CV d’une page est reconstitué exclusivement à partir des informations du portfolio ; sa source modifiable est `cv.html`.
 
@@ -18,7 +18,9 @@ Les études de cas et leurs liens sont conservés. Le CV d’une page est recons
 - `recruiter.html` : lecture synthétique pour le recrutement.
 - `cv.html`, `assets/CV_Sofiane_Dehimi.pdf` : source imprimable et CV téléchargeable.
 - `css/main.css` : composants des pages détaillées.
-- `css/studio.css` : identité commune à l’accueil et à toutes les pages détaillées, responsive et thèmes.
+- `css/studio.css` : structure commune des pages et dispositions responsive.
+- `css/terminal.css` : identité terminal commune et interface de la console.
+- `js/terminal.js` : commandes locales, historique, autocomplétion et accès aux projets.
 - `css/redesign.css`, `css/hallmark/` : anciennes présentations conservées, non chargées.
 - `js/main.js` : navigation, filtres, contact, certifications et navigation clavier Ctrl/Cmd+K.
 - `projet/` : études de cas, certifications et parcours.
@@ -45,6 +47,7 @@ Les tests navigateur nécessitent Playwright et Chromium (outils de développeme
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node scripts/check_browser.cjs
+node scripts/check_terminal.cjs
 ```
 
 Laisser le serveur local actif. `CHROME_PATH` permet d’utiliser un Chrome installé ; `PLAYWRIGHT_MODULE` permet d’utiliser une installation existante de Playwright. Les tests couvrent quatre largeurs d’écran, les filtres, le menu mobile, les pages secondaires, les certifications, la navigation clavier et le contenu sans JavaScript. Les envois Formspree sont interceptés : aucun message réel n’est envoyé. Les captures sont enregistrées dans `/tmp/portfolio-*.png`.

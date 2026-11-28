@@ -7,7 +7,7 @@
    Sofiane Dehimi | Python et cybersécurité
   </title>
   <meta content="Portfolio de Sofiane Dehimi, développeur Python junior orienté SOC, DFIR, Linux et automatisation défensive: projets concrets, preuves vérifiables et contact direct." name="description"/>
-  <meta content="#f3f4fa" name="theme-color"/>
+  <meta content="#101613" name="theme-color"/>
   <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
   <link href="https://sonfire03.github.io/mon-site/assets/sofiane.jpg" rel="apple-touch-icon"/>
   <meta content="Sofiane Dehimi — Portfolio SOC / DFIR / Python" property="og:title"/>
@@ -36,11 +36,14 @@
     "sameAs": ["https://github.com/SonFire03"]
   }
   </script>
-  <script defer="" src="js/main.js?v=20261128c">
+  <script defer="" src="js/main.js?v=20261128terminal">
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=IBM+Plex+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-  <link href="css/main.css?v=20261128c" rel="stylesheet"/>
-  <link href="css/studio.css?v=20261128c" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="css/main.css?v=20261128terminal" rel="stylesheet"/>
+  <link href="css/studio.css?v=20261128terminal" rel="stylesheet"/>
+  <link href="css/terminal.css?v=20261128terminal" rel="stylesheet"/>
+  <script defer="" src="js/terminal.js?v=20261128terminal">
+  </script>
  </head>
  <body class="portfolio">
   <a class="skip" href="#content">
@@ -50,10 +53,10 @@
    <div class="wrap topbar__inner">
     <a aria-label="Sofiane Dehimi, accueil" class="brand" href="#top">
      <span aria-hidden="true" class="brand__mark">
-      sd
+      &gt;_
      </span>
      <span class="brand__name">
-      Sofiane Dehimi
+      sofiane@portfolio
      </span>
     </a>
     <nav aria-label="Navigation principale" class="nav">
@@ -82,40 +85,170 @@
   </header>
   <main id="content">
    <section class="hero" id="top">
-    <div class="wrap hero-layout">
-     <div class="hero-name">
+    <div class="wrap">
+     <div class="terminal-intro">
       <h1>
        Sofiane Dehimi
       </h1>
-      <p class="hero-role">
-       Python / Linux / Blue Team
+      <p>
+       Développeur Python junior / Cybersécurité défensive
       </p>
-      <p class="hero-intro">
-       Du support informatique aux outils de défense, j’apprends en construisant.
-      </p>
-      <div class="hero__cta">
-       <a class="btn" href="#projects">
-        Découvrir mon travail
-       </a>
-       <a class="quiet-link" download="" href="assets/CV_Sofiane_Dehimi.pdf">
-        Mon CV en PDF
-       </a>
+     </div>
+     <div aria-label="Terminal interactif du portfolio" class="terminal-window">
+      <div class="terminal-titlebar">
+       <span aria-hidden="true" class="terminal-symbol">
+        &gt;_
+       </span>
+       <span>
+        sofiane@portfolio: ~
+       </span>
+       <span class="terminal-mode">
+        portfolio.shell
+       </span>
       </div>
+      <div class="terminal-layout">
+       <aside aria-label="Accès direct" class="terminal-explorer">
+        <p>
+         explorer /
+        </p>
+        <a href="#about">
+         about.md
+        </a>
+        <a href="#projects">
+         projects/
+        </a>
+        <a href="#skills">
+         skills.json
+        </a>
+        <a href="#certifications">
+         certifications/
+        </a>
+        <a href="#contact">
+         contact/
+        </a>
+        <a download="" href="assets/CV_Sofiane_Dehimi.pdf">
+         cv.pdf
+        </a>
+        <div class="terminal-explorer-bottom">
+         <img alt="Portrait de Sofiane Dehimi" height="700" src="assets/sofiane.jpg" width="600"/>
+         <span>
+          Île-de-France
+          <br/>
+          Opportunités junior
+         </span>
+        </div>
+       </aside>
+       <div class="terminal-console">
+        <div aria-label="Historique du terminal" class="terminal-scroll" id="terminalScroll" tabindex="0">
+         <div id="terminalOutput">
+          <div class="terminal-entry terminal-welcome">
+           <p class="terminal-comment">
+            Bienvenue dans mon espace de travail.
+           </p>
+           <p class="terminal-prompt">
+            <span>
+             sofiane@portfolio
+            </span>
+            :~$
+            <b>
+             whoami
+            </b>
+           </p>
+           <p class="terminal-identity">
+            Python, Linux &amp; Blue Team.
+           </p>
+           <p>
+            Je développe des outils pour analyser, automatiser et comprendre les systèmes.
+           </p>
+           <dl class="terminal-facts">
+            <div>
+             <dt>
+              profil
+             </dt>
+             <dd>
+              Développeur Python junior
+             </dd>
+            </div>
+            <div>
+             <dt>
+              focus
+             </dt>
+             <dd>
+              SOC / DFIR / automatisation
+             </dd>
+            </div>
+            <div>
+             <dt>
+              localisation
+             </dt>
+             <dd>
+              Île-de-France
+             </dd>
+            </div>
+           </dl>
+           <p class="terminal-comment">
+            Commencez par
+            <code>
+             help
+            </code>
+            ou explorez les projets.
+           </p>
+          </div>
+         </div>
+         <form autocomplete="off" class="terminal-input-row" hidden="" id="terminalForm">
+          <label for="terminalInput">
+           <span class="prompt-user">
+            sofiane
+           </span>
+           <span aria-hidden="true">
+            :~$
+           </span>
+           <span class="visually-hidden">
+            Commande du terminal
+           </span>
+          </label>
+          <input aria-describedby="terminalHelp" aria-label="Commande du terminal" autocapitalize="off" autocomplete="off" id="terminalInput" maxlength="300" name="command" placeholder="help" spellcheck="false" type="text"/>
+          <button aria-label="Exécuter la commande" type="submit">
+           Entrée
+          </button>
+         </form>
+        </div>
+        <div aria-label="Commandes rapides" class="terminal-shortcuts" hidden="" id="terminalShortcuts">
+         <button data-command="help" type="button">
+          help
+         </button>
+         <button data-command="projects" type="button">
+          projects
+         </button>
+         <button data-command="skills" type="button">
+          skills
+         </button>
+         <button data-command="contact" type="button">
+          contact
+         </button>
+         <button data-command="clear" type="button">
+          clear
+         </button>
+        </div>
+       </div>
+      </div>
+      <div class="terminal-statusbar">
+       <span>
+        Session locale au navigateur
+       </span>
+       <span id="terminalHelp">
+        Tab : compléter / ↑↓ : historique
+       </span>
+      </div>
+      <p aria-live="polite" class="visually-hidden" id="terminalStatus" role="status">
+      </p>
      </div>
-     <div class="hero-person">
-      <figure>
-       <img alt="Portrait de Sofiane Dehimi" fetchpriority="high" height="700" src="assets/sofiane.jpg" width="600"/>
-       <figcaption>
-        Basé en Île-de-France
-       </figcaption>
-      </figure>
-     </div>
-     <div class="hero-footer">
-      <span>
-       À l’écoute d’opportunités junior
-      </span>
+     <div class="terminal-under">
+      <p>
+       Préférez les liens ? Tout le portfolio est juste en dessous.
+      </p>
       <a href="recruiter.html">
-       Vous recrutez ? Mon profil
+       Vue recruteur
       </a>
       <a href="https://github.com/SonFire03" rel="noreferrer" target="_blank">
        GitHub / SonFire03
@@ -128,7 +261,7 @@
      <div class="section-heading">
       <div>
        <h2>
-        Projets &amp; expérimentations
+        Projets
        </h2>
       </div>
       <p>
@@ -346,7 +479,7 @@
     <div class="wrap about-grid">
      <div class="about-aside">
       <p class="about-statement">
-       Observer le problème. Comprendre le système. Construire l’outil.
+       Observer. Comprendre. Construire.
       </p>
       <a class="quiet-link" href="projet/timeline/index.html">
        Voir mon parcours
@@ -354,7 +487,7 @@
      </div>
      <div>
       <h2>
-       Le système derrière le code.
+       À propos
       </h2>
       <p class="about-lead">
        J’aime comprendre ce qui se passe sous le capot.
@@ -417,7 +550,7 @@
      <div class="section-heading">
       <div>
        <h2>
-        Compétences en pratique
+        Compétences
        </h2>
       </div>
       <p>
@@ -501,7 +634,7 @@
      <div class="section-heading">
       <div>
        <h2>
-        Continuer à apprendre.
+        Certifications
        </h2>
       </div>
       <a class="textlink" href="projet/certif/certifications.html">
@@ -564,7 +697,7 @@
     <div class="wrap contact-grid">
      <div>
       <h2>
-       Discutons de la suite.
+       Prendre contact
       </h2>
       <p>
        Je recherche une opportunité junior en Python, IT ou cybersécurité défensive. Parlons de votre équipe et de ses besoins.
