@@ -36,13 +36,13 @@
     "sameAs": ["https://github.com/SonFire03"]
   }
   </script>
-  <script defer="" src="js/main.js?v=20261128terminal">
+  <script defer="" src="js/main.js?v=20261128polish">
   </script>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-  <link href="css/main.css?v=20261128terminal" rel="stylesheet"/>
-  <link href="css/studio.css?v=20261128terminal" rel="stylesheet"/>
-  <link href="css/terminal.css?v=20261128terminal" rel="stylesheet"/>
-  <script defer="" src="js/terminal.js?v=20261128terminal">
+  <link href="css/main.css?v=20261128polish" rel="stylesheet"/>
+  <link href="css/studio.css?v=20261128polish" rel="stylesheet"/>
+  <link href="css/terminal.css?v=20261128polish" rel="stylesheet"/>
+  <script defer="" src="js/terminal.js?v=20261128polish">
   </script>
  </head>
  <body class="portfolio">
@@ -103,27 +103,35 @@
         sofiane@portfolio: ~
        </span>
        <span class="terminal-mode">
-        portfolio.shell
+        ~/portfolio
        </span>
+       <div class="terminal-tools" hidden="" id="terminalTools">
+        <button aria-label="Effacer l’historique affiché" id="terminalClear" type="button">
+         Effacer
+        </button>
+        <button aria-label="Activer le thème clair" id="terminalThemeToggle" type="button">
+         Clair
+        </button>
+       </div>
       </div>
       <div class="terminal-layout">
        <aside aria-label="Accès direct" class="terminal-explorer">
         <p>
-         explorer /
+         Espace de travail
         </p>
-        <a href="#about">
+        <a href="#about" title="Présentation et parcours">
          about.md
         </a>
-        <a href="#projects">
+        <a href="#projects" title="Projets documentés">
          projects/
         </a>
-        <a href="#skills">
+        <a href="#skills" title="Compétences techniques">
          skills.json
         </a>
-        <a href="#certifications">
+        <a href="#certifications" title="Badges et certifications">
          certifications/
         </a>
-        <a href="#contact">
+        <a href="#contact" title="Formulaire de contact">
          contact/
         </a>
         <a download="" href="assets/CV_Sofiane_Dehimi.pdf">
@@ -195,6 +203,8 @@
            </p>
           </div>
          </div>
+        </div>
+        <div class="terminal-composer">
          <form autocomplete="off" class="terminal-input-row" hidden="" id="terminalForm">
           <label for="terminalInput">
            <span class="prompt-user">
@@ -207,34 +217,53 @@
             Commande du terminal
            </span>
           </label>
-          <input aria-describedby="terminalHelp" aria-label="Commande du terminal" autocapitalize="off" autocomplete="off" id="terminalInput" maxlength="300" name="command" placeholder="help" spellcheck="false" type="text"/>
+          <input aria-controls="terminalSuggestions" aria-describedby="terminalHelp" aria-label="Commande du terminal" autocapitalize="off" autocomplete="off" enterkeyhint="send" id="terminalInput" maxlength="300" name="command" placeholder="Tapez help pour commencer" spellcheck="false" type="text"/>
           <button aria-label="Exécuter la commande" type="submit">
-           Entrée
+           Exécuter
           </button>
          </form>
+         <div aria-label="Suggestions de commandes" class="terminal-suggestions" hidden="" id="terminalSuggestions">
+         </div>
         </div>
         <div aria-label="Commandes rapides" class="terminal-shortcuts" hidden="" id="terminalShortcuts">
-         <button data-command="help" type="button">
-          help
+         <button data-command="help" title="Afficher les commandes disponibles" type="button">
+          <code>
+           help
+          </code>
+          <span>
+           Aide
+          </span>
          </button>
-         <button data-command="projects" type="button">
-          projects
+         <button data-command="projects" title="Afficher les projets" type="button">
+          <code>
+           projects
+          </code>
+          <span>
+           Projets
+          </span>
          </button>
-         <button data-command="skills" type="button">
-          skills
+         <button data-command="skills" title="Afficher les compétences" type="button">
+          <code>
+           skills
+          </code>
+          <span>
+           Compétences
+          </span>
          </button>
-         <button data-command="contact" type="button">
-          contact
-         </button>
-         <button data-command="clear" type="button">
-          clear
+         <button data-command="contact" title="Accéder au formulaire de contact" type="button">
+          <code>
+           contact
+          </code>
+          <span>
+           Contact
+          </span>
          </button>
         </div>
        </div>
       </div>
       <div class="terminal-statusbar">
        <span>
-        Session locale au navigateur
+        Prêt à explorer
        </span>
        <span id="terminalHelp">
         Tab : compléter / ↑↓ : historique
@@ -245,7 +274,7 @@
      </div>
      <div class="terminal-under">
       <p>
-       Préférez les liens ? Tout le portfolio est juste en dessous.
+       Explorez par commandes ou continuez avec les liens ci-dessous.
       </p>
       <a href="recruiter.html">
        Vue recruteur

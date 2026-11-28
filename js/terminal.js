@@ -8,7 +8,10 @@
   const scroll = document.getElementById('terminalScroll');
   const status = document.getElementById('terminalStatus');
   const shortcuts = document.getElementById('terminalShortcuts');
+  const suggestions = document.getElementById('terminalSuggestions');
+  const themeButton = document.getElementById('terminalThemeToggle');
   const welcome = output.firstElementChild.cloneNode(true);
+  welcome.querySelectorAll('.terminal-comment, .terminal-prompt').forEach(node => node.remove());
   const commands = ['help', 'whoami', 'projects', 'open', 'skills', 'experience', 'certs', 'contact', 'cv', 'github', 'theme', 'history', 'clear', 'pwd', 'ls', 'echo'];
   const aliases = { aide: 'help', about: 'whoami', projets: 'projects', certifications: 'certs' };
   const projects = [...document.querySelectorAll('.work-card')].map(card => {
@@ -23,10 +26,32 @@
   });
   // Friendly aliases match project names rather than source-directory spelling.
   const projectAliases = { 'mini-soc': 'mini-soc-dashboard', iocvault: 'threat-intel-aggregator', dfir: 'dfir-case-manager', adb: 'adb-manager-pro', cloud: 'sofianecloud' };
+  const commandDescriptions = { help: 'Commandes disponibles', whoami: 'Mon profil', projects: 'Mes projets', open: 'Ouvrir un projet', skills: 'Mes compétences', experience: 'Mon parcours', certs: 'Mes certifications', contact: 'Me contacter', cv: 'Mon CV en PDF', github: 'Mon profil GitHub', theme: 'Changer le thème', history: 'Commandes précédentes', clear: 'Effacer le terminal', pwd: 'Répertoire courant', ls: 'Lister les projets', echo: 'Afficher un texte' };
   const history = [];
   let historyIndex = 0;
   let draft = '';
   let completionInput = null;
+  function syncThemeButton() {
+    const dark = document.documentElement.dataset.theme !== 'light';
+    themeButton.textContent = dark ? 'Clair' : 'Sombre';
+    themeButton.setAttribute('aria-label', `Activer le thème ${dark ? 'clair' : 'sombre'}`);
+  }
+  function updateSuggestions() {
+    suggestions.replaceChildren();
+    const value = input.value.trimStart().toLowerCase();
+    if (!value) { suggestions.hidden = true; return; }
+    const options = value.startsWith('open ')
+      ? projects.map(project => ({ value: `open ${project.slug}`, label: project.name }))
+      : commands.map(cmd => ({ value: cmd, label: commandDescriptions[cmd] }));
+    for (const option of options.filter(option => option.value.startsWith(value) && option.value !== value.trimEnd()).slice(0, 4)) {
+      const button = el('button');
+      button.type = 'button';
+      button.dataset.completion = option.value;
+      button.append(el('code', option.value), el('span', option.label));
+      suggestions.append(button);
+    }
+    suggestions.hidden = !suggestions.childElementCount;
+  }
   function el(tag, text, className) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -50,9 +75,12 @@
     while (output.children.length > 60) output.firstElementChild.remove();
     return block;
   }
-  function scrollToInput() {
-    // Scroll only the console; commands never steal the page's scroll position.
-    scroll.scrollTop = scroll.scrollHeight;
+  function scrollToResult() {
+    // Start at the latest response; long results remain readable from their heading.
+    const latest = output.lastElementChild;
+    if (!latest) { scroll.scrollTop = 0; return; }
+    const padding = parseFloat(getComputedStyle(scroll).paddingTop) || 0;
+    scroll.scrollTop += latest.getBoundingClientRect().top - scroll.getBoundingClientRect().top - padding;
   }
   function navigateSection(id) {
     const target = document.getElementById(id);
@@ -68,6 +96,7 @@
     historyIndex = history.length;
     draft = '';
     input.value = '';
+    updateSuggestions();
     completionInput = null;
     const [token, ...args] = raw.split(/\s+/);
     const cmd = aliases[token.toLowerCase()] || token.toLowerCase();
@@ -91,7 +120,9 @@
         const list = el('ul', undefined, 'terminal-project-list');
         projects.forEach(project => {
           const row = el('li'); link(row, project.name, project.href);
-          row.append(el('span', project.stack));
+          const details = el('div', undefined, 'terminal-project-details');
+          details.append(el('p', project.description), el('span', project.stack));
+          row.append(details);
           list.append(row);
         });
         block.append(list);
@@ -139,6 +170,7 @@
         const next = args[0] || (current === 'dark' ? 'light' : 'dark');
         if (!['light', 'dark'].includes(next)) { line(block, 'Usage : theme light ou theme dark', 'terminal-error'); break; }
         document.documentElement.dataset.theme = next;
+        syncThemeButton();
         try { localStorage.setItem('sd_theme', next); } catch { /* Theme still works without storage. */ }
         line(block, `Thème ${next === 'dark' ? 'sombre' : 'clair'} activé.`);
         break;
@@ -152,14 +184,33 @@
         line(block, 'Tapez help pour afficher les commandes disponibles.');
     }
     status.textContent = `Commande ${cmd} exécutée.`;
-    scrollToInput();
+    scrollToResult();
   }
   form.addEventListener('submit', event => { event.preventDefault(); run(input.value); });
   shortcuts.addEventListener('click', event => {
     const button = event.target.closest('button[data-command]');
     if (!button) return;
     run(button.dataset.command);
-    if (button.dataset.command !== 'contact') input.focus({ preventScroll: true });
+    if (button.dataset.command !== 'contact' && matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+  });
+  document.getElementById('terminalClear').addEventListener('click', () => run('clear'));
+  themeButton.addEventListener('click', () => run('theme'));
+  input.addEventListener('input', updateSuggestions);
+  suggestions.addEventListener('click', event => {
+    const button = event.target.closest('button[data-completion]');
+    if (!button) return;
+    input.value = button.dataset.completion + ' ';
+    completionInput = null;
+    updateSuggestions();
+    input.focus({ preventScroll: true });
+  });
+  // Close suggestions when the keyboard focus or pointer leaves the composer.
+  const composer = input.closest('.terminal-composer');
+  document.addEventListener('pointerdown', event => {
+    if (!composer.contains(event.target)) suggestions.hidden = true;
+  });
+  composer.addEventListener('focusout', event => {
+    if (!composer.contains(event.relatedTarget)) suggestions.hidden = true;
   });
   input.addEventListener('keydown', event => {
     if (event.key === 'ArrowUp') {
@@ -167,10 +218,12 @@
       if (historyIndex === history.length) draft = input.value;
       historyIndex = Math.max(0, historyIndex - 1);
       input.value = history[historyIndex] || draft;
+      updateSuggestions();
     } else if (event.key === 'ArrowDown') {
       event.preventDefault();
       historyIndex = Math.min(history.length, historyIndex + 1);
       input.value = historyIndex === history.length ? draft : history[historyIndex];
+      updateSuggestions();
     } else if (event.key === 'Tab' && !event.shiftKey && input.value.trim()) {
       const value = input.value.trimStart();
       const candidates = value.startsWith('open ')
@@ -178,20 +231,40 @@
         : [...commands, ...Object.keys(aliases)];
       const matches = candidates.filter(candidate => candidate.startsWith(value.toLowerCase()));
       if (matches.length) {
-        if (matches.length === 1) { event.preventDefault(); input.value = matches[0] + ' '; completionInput = null; }
+        if (matches.length === 1) { event.preventDefault(); input.value = matches[0] + ' '; completionInput = null; updateSuggestions(); }
         else if (completionInput !== value) {
           event.preventDefault();
           line(entry(value), matches.join('  '), 'terminal-comment');
           completionInput = value;
-          scrollToInput();
+          scrollToResult();
         } else {
           // A second Tab leaves the input, preserving normal keyboard navigation.
           completionInput = null;
           return;
         }
       }
-    } else if (event.key === 'Escape') input.blur();
+    } else if (event.key === 'Escape') {
+      suggestions.hidden = true;
+      input.blur();
+    }
   });
+  const count = el('span', String(projects.length).padStart(2, '0'), 'explorer-count');
+  count.setAttribute('aria-label', `${projects.length} projets`);
+  document.querySelector('.terminal-explorer a[href="#projects"]').append(count);
+  if ('IntersectionObserver' in window) {
+    const explorerLinks = [...document.querySelectorAll('.terminal-explorer a[href^="#"]')];
+    const observer = new IntersectionObserver(entries => {
+      const current = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!current) return;
+      explorerLinks.forEach(link => {
+        if (link.hash === '#' + current.target.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-15% 0px -50% 0px' });
+    explorerLinks.forEach(link => { const target = document.querySelector(link.hash); if (target) observer.observe(target); });
+  }
+  syncThemeButton();
+  document.getElementById('terminalTools').hidden = false;
   form.hidden = false;
   shortcuts.hidden = false;
 })();
