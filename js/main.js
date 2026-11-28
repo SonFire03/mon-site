@@ -35,7 +35,7 @@
 
   let storedTheme;
   try { storedTheme = localStorage.getItem(THEME_KEY); } catch { /* Storage may be disabled. */ }
-  if (storedTheme) applyTheme(storedTheme);
+  applyTheme(storedTheme || 'dark');
 
   function toggleTheme(){
     const isLight = root.getAttribute('data-theme') !== 'dark';

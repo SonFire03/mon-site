@@ -8,7 +8,7 @@ Portfolio personnel Python, Linux et cybersécurité défensive. Site statique e
 
 ## Design et contenu
 
-Identité éditoriale : papier blanc bleuté, encre violette, accent vermillon, Fraunces et DM Sans. Accueil centré sur le nom et le portrait, sélection de projets sur fond sombre, parcours, compétences et contact sur papier clair. Thèmes clair et sombre persistants sur toutes les pages. Six projets filtrables, captures IronAudit et Sofiane Cloud, parcours, compétences, badges vérifiables et formulaire de contact. Les autres projets présentent leurs étapes sans simuler une interface ni des mesures.
+Identité technique : graphite, bleu électrique, Archivo Black et IBM Plex Sans. Accueil typographique et portrait rectangulaire, projets en index, surfaces sobres et contrôles angulaires. Thème sombre par défaut et thème clair persistant. Six projets filtrables, captures IronAudit et Sofiane Cloud, parcours, compétences, badges vérifiables et formulaire de contact. Les autres projets présentent leurs étapes sans simuler une interface ni des mesures.
 
 Les études de cas et leurs liens sont conservés. Le CV d’une page est reconstitué exclusivement à partir des informations du portfolio ; sa source modifiable est `cv.html`.
 
