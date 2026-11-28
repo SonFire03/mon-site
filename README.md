@@ -8,7 +8,7 @@ Portfolio personnel Python, Linux et cybersécurité défensive. Site statique e
 
 ## Design et contenu
 
-Identité encre et vert lime, typographie éditoriale, monogramme et illustrations CSS. Six projets principaux filtrables, projets de lab, parcours, compétences, badges vérifiables et formulaire de contact. Les visuels SOC/IOC/DFIR/ADB illustrent les workflows ; ils ne représentent pas des mesures réelles. La capture Sofiane Cloud provient du projet.
+Identité encre et vert lime, typographie lisible et accueil centré sur une capture réelle d’IronAudit. Six projets filtrables, captures IronAudit et Sofiane Cloud, parcours, compétences, badges vérifiables et formulaire de contact. Les autres projets présentent leurs étapes sans simuler une interface ni des mesures.
 
 Les études de cas et leurs liens sont conservés. Le CV d’une page est reconstitué exclusivement à partir des informations du portfolio ; sa source modifiable est `cv.html`.
 
@@ -18,7 +18,8 @@ Les études de cas et leurs liens sont conservés. Le CV d’une page est recons
 - `recruiter.html` : lecture synthétique pour le recrutement.
 - `cv.html`, `assets/CV_Sofiane_Dehimi.pdf` : source imprimable et CV téléchargeable.
 - `css/main.css` : composants des pages détaillées.
-- `css/redesign.css` : identité partagée, accueil et adaptations mobiles.
+- `css/redesign.css` : identité des pages détaillées.
+- `css/hallmark/` : tokens, base accessible et nouvelle présentation de l’accueil, isolée des pages détaillées.
 - `js/main.js` : navigation, filtres, contact, certifications et navigation clavier Ctrl/Cmd+K.
 - `projet/` : études de cas, certifications et parcours.
 - `scripts/` : contrôles des liens et tests navigateur.

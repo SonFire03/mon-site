@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "page",
+    "theme": "brand",
+    "shape": "Project-led portfolio",
+    "signature": "real IronAudit capture",
+    "hero": "Banner",
+    "nav": "wordmark and existing destinations",
+    "footer": "compact credits",
+    "imagery": "real project screenshots and owner portrait",
+    "sections": [
+      "hero",
+      "projects",
+      "about",
+      "skills",
+      "certifications",
+      "contact",
+      "footer"
+    ],
+    "waived": [
+      "8"
+    ],
+    "review": "in-thread, not independent; fixed empty grid spaces and input edge contrast",
+    "verification": {
+      "floor_failures": 0,
+      "reflex_findings": 0,
+      "links": "25/25",
+      "fields": "3/3",
+      "script_hooks": "9/9",
+      "browser": "existing browser suite passes",
+      "notes": "553 words retained; some screens exceed the advisory word budget"
+    }
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "source": "origin/main at e60a52d",
+  "scope": "homepage",
+  "audience": "recruiters seeking junior Python / IT / SOC profiles",
+  "preserved": [
+    "25 existing link destinations",
+    "3 form fields",
+    "9 script hooks",
+    "all secondary pages",
+    "Space Grotesk and Manrope",
+    "charcoal and lime identity"
+  ],
+  "files": [
+    "index.html",
+    "css/hallmark/tokens.css",
+    "css/hallmark/base.css",
+    "css/hallmark/portfolio.css",
+    "README.md"
+  ],
+  "material": [
+    "assets/ironaudit/dashboard.png",
+    "projet/sofianecloud/assets/overview.png",
+    "assets/sofiane.jpg"
+  ],
+  "absent": [
+    "Mini SOC screenshot",
+    "unprovided testimonials or metrics"
+  ]
+}
