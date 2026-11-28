@@ -30,16 +30,15 @@
   const themeBtn2 = document.getElementById('themeToggle2');
 
   function applyTheme(theme) {
-    if (theme === 'light') root.setAttribute('data-theme', 'light');
-    else root.removeAttribute('data-theme');
+    root.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
   }
 
   let storedTheme;
   try { storedTheme = localStorage.getItem(THEME_KEY); } catch { /* Storage may be disabled. */ }
-  if (storedTheme && !document.body.classList.contains('portfolio')) applyTheme(storedTheme);
+  if (storedTheme) applyTheme(storedTheme);
 
   function toggleTheme(){
-    const isLight = root.getAttribute('data-theme') === 'light';
+    const isLight = root.getAttribute('data-theme') !== 'dark';
     const next = isLight ? 'dark' : 'light';
     try { localStorage.setItem(THEME_KEY, next); } catch { /* Theme still works without persistence. */ }
     applyTheme(next);

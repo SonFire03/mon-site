@@ -7,7 +7,7 @@
    Sofiane Dehimi | Python et cybersécurité
   </title>
   <meta content="Portfolio de Sofiane Dehimi, développeur Python junior orienté SOC, DFIR, Linux et automatisation défensive: projets concrets, preuves vérifiables et contact direct." name="description"/>
-  <meta content="#101110" name="theme-color"/>
+  <meta content="#f3f4fa" name="theme-color"/>
   <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
   <link href="https://sonfire03.github.io/mon-site/assets/sofiane.jpg" rel="apple-touch-icon"/>
   <meta content="Sofiane Dehimi — Portfolio SOC / DFIR / Python" property="og:title"/>
@@ -36,9 +36,11 @@
     "sameAs": ["https://github.com/SonFire03"]
   }
   </script>
-  <script defer="" src="js/main.js?v=20261128">
+  <script defer="" src="js/main.js?v=20261128b">
   </script>
-  <link href="css/hallmark/portfolio.css?v=20261128" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;display=swap" rel="stylesheet"/>
+  <link href="css/main.css?v=20261128b" rel="stylesheet"/>
+  <link href="css/studio.css?v=20261128b" rel="stylesheet"/>
  </head>
  <body class="portfolio">
   <a class="skip" href="#content">
@@ -47,13 +49,10 @@
   <header class="topbar">
    <div class="wrap topbar__inner">
     <a aria-label="Sofiane Dehimi, accueil" class="brand" href="#top">
-     <span class="monogram">
-      sd
-      <span>
-       _
-      </span>
+     <span aria-hidden="true" class="brand__mark">
+      s.
      </span>
-     <span class="brand-caption">
+     <span class="brand__name">
       Sofiane Dehimi
      </span>
     </a>
@@ -83,96 +82,63 @@
   </header>
   <main id="content">
    <section class="hero" id="top">
-    <div class="wrap">
-     <div class="intro-grid">
-      <div class="intro-copy">
-       <h1>
-        Développeur Python.
-        <br/>
-        Esprit Blue Team.
-       </h1>
-       <p class="hero-description">
-        Junior en Île-de-France, je développe des outils de cybersécurité défensive.
-       </p>
-       <div class="hero__cta">
-        <a class="btn" href="#projects">
-         Explorer mes projets
-        </a>
-        <a class="quiet-link" download="" href="assets/CV_Sofiane_Dehimi.pdf">
-         Télécharger mon CV
-        </a>
-       </div>
-      </div>
-      <figure class="hero-project">
-       <a aria-label="Découvrir IronAudit et son tableau de bord" href="projet/ironaudit/index.html">
-        <img alt="Interface réelle d’IronAudit : posture de sécurité Linux, contrôles et recommandations." fetchpriority="high" height="692" src="assets/ironaudit/dashboard.png" width="1267"/>
-       </a>
+    <div class="wrap hero-layout">
+     <div class="hero-name">
+      <h1>
+       Sofiane
+       <br/>
+       <span>
+        Dehimi.
+       </span>
+      </h1>
+      <p class="hero-role">
+       Développeur Python
+       <br/>
+       et cybersécurité défensive.
+      </p>
+     </div>
+     <div class="hero-person">
+      <figure>
+       <img alt="Portrait de Sofiane Dehimi" fetchpriority="high" height="700" src="assets/sofiane.jpg" width="600"/>
        <figcaption>
-        <strong>
-         IronAudit
-        </strong>
-        <span>
-         Audit Linux en lecture seule
-        </span>
-        <a href="projet/ironaudit/index.html">
-         Voir le projet
-        </a>
+        Basé en Île-de-France
        </figcaption>
       </figure>
+      <p>
+       Du support informatique aux outils de défense, j’apprends en construisant.
+      </p>
+      <div class="hero__cta">
+       <a class="btn" href="#projects">
+        Découvrir mon travail
+       </a>
+       <a class="quiet-link" download="" href="assets/CV_Sofiane_Dehimi.pdf">
+        Mon CV en PDF
+       </a>
+      </div>
      </div>
-     <div class="hero-bottom">
+     <div class="hero-footer">
       <span>
        À l’écoute d’opportunités junior
       </span>
       <a href="recruiter.html">
-       Mon profil pour les recruteurs
+       Vous recrutez ? Mon profil
       </a>
       <a href="https://github.com/SonFire03" rel="noreferrer" target="_blank">
        GitHub / SonFire03
       </a>
-      <a aria-label="Descendre vers les projets" href="#projects">
-       Les projets ci-dessous
-      </a>
      </div>
     </div>
    </section>
-   <div aria-label="Technologies" class="stack-strip">
-    <div class="wrap">
-     <span>
-      Mes outils au quotidien
-     </span>
-     <ul>
-      <li>
-       Python
-      </li>
-      <li>
-       FastAPI
-      </li>
-      <li>
-       Linux
-      </li>
-      <li>
-       Flask
-      </li>
-      <li>
-       Git
-      </li>
-     </ul>
-     <a href="#skills">
-      Mes compétences
-     </a>
-    </div>
-   </div>
    <section class="section selected-work" id="projects">
     <div class="wrap">
      <div class="section-heading">
       <div>
        <h2>
-        Des outils, du code et des cas concrets.
+        Le code prend forme.
        </h2>
       </div>
       <p>
-       Des projets de lab documentés, avec leur code et leurs choix techniques.
+       Des outils pensés pour des problèmes concrets. Du premier script à l’interface.
       </p>
      </div>
      <div class="work-toolbar">
@@ -198,7 +164,7 @@
       </span>
      </div>
      <div class="work-grid">
-      <article class="work-card" data-category="cyber">
+      <article class="work-card work-card--image" data-category="cyber">
        <a aria-label="Découvrir IronAudit" class="work-visual visual-audit" href="projet/ironaudit/index.html">
         <img alt="Interface réelle d’IronAudit" height="692" loading="lazy" src="assets/ironaudit/dashboard.png" width="1267"/>
        </a>
@@ -224,17 +190,12 @@
       </article>
       <article class="work-card" data-category="cyber">
        <a aria-label="Découvrir Mini SOC Dashboard" class="work-visual project-workflow" href="projet/mini-soc-dashboard/index.html">
-        <ul>
-         <li>
-          Logs
-         </li>
-         <li>
-          Détection
-         </li>
-         <li>
-          Triage
-         </li>
-        </ul>
+        <span class="project-category">
+         Cybersécurité défensive
+        </span>
+        <span class="project-process">
+         Logs / Détection / Triage
+        </span>
        </a>
        <div class="work-body">
         <h3>
@@ -258,17 +219,12 @@
       </article>
       <article class="work-card" data-category="cyber">
        <a aria-label="Découvrir IOCvault" class="work-visual project-workflow" href="projet/threat-intel-aggregator/index.html">
-        <ul>
-         <li>
-          Collecte
-         </li>
-         <li>
-          Normalisation
-         </li>
-         <li>
-          IOC
-         </li>
-        </ul>
+        <span class="project-category">
+         Cybersécurité défensive
+        </span>
+        <span class="project-process">
+         Collecte / Normalisation / IOC
+        </span>
        </a>
        <div class="work-body">
         <h3>
@@ -292,17 +248,12 @@
       </article>
       <article class="work-card" data-category="cyber">
        <a aria-label="Découvrir DFIR Case Manager" class="work-visual project-workflow" href="projet/dfir-case-manager/index.html">
-        <ul>
-         <li>
-          Cas
-         </li>
-         <li>
-          Preuves
-         </li>
-         <li>
-          Rapport
-         </li>
-        </ul>
+        <span class="project-category">
+         Cybersécurité défensive
+        </span>
+        <span class="project-process">
+         Cas / Preuves / Rapport
+        </span>
        </a>
        <div class="work-body">
         <h3>
@@ -326,17 +277,12 @@
       </article>
       <article class="work-card" data-category="tools">
        <a aria-label="Découvrir ADB Manager Pro" class="work-visual project-workflow" href="projet/adb-manager-pro/index.html">
-        <ul>
-         <li>
-          Appareils
-         </li>
-         <li>
-          Transferts
-         </li>
-         <li>
-          Diagnostic
-         </li>
-        </ul>
+        <span class="project-category">
+         Outillage système
+        </span>
+        <span class="project-process">
+         Appareils / Transferts / Diagnostic
+        </span>
        </a>
        <div class="work-body">
         <h3>
@@ -358,7 +304,7 @@
         </a>
        </div>
       </article>
-      <article class="work-card" data-category="backend">
+      <article class="work-card work-card--image" data-category="backend">
        <a aria-label="Découvrir Sofiane Cloud" class="work-visual visual-cloud" href="projet/sofianecloud/index.html">
         <img alt="Interface réelle de Sofiane Cloud" height="1163" loading="lazy" src="projet/sofianecloud/assets/overview.png" width="2449"/>
        </a>
@@ -404,20 +350,23 @@
    </section>
    <section class="section about-section" id="about">
     <div class="wrap about-grid">
-     <div class="portrait-frame">
-      <img alt="Sofiane Dehimi" height="700" loading="lazy" src="assets/sofiane.jpg" width="600"/>
-      <div class="portrait-caption">
-       <strong>
-        Sofiane Dehimi
-       </strong>
-       <span>
-        Python, Linux et cybersécurité défensive
-       </span>
-      </div>
+     <div class="about-aside">
+      <p class="about-statement">
+       Un parcours
+       <br/>
+       sur le terrain.
+       <br/>
+       Un réflexe :
+       <br/>
+       comprendre.
+      </p>
+      <a class="quiet-link" href="projet/timeline/index.html">
+       Voir mon parcours
+      </a>
      </div>
      <div>
       <h2>
-       Du terrain aux outils Python.
+       Comprendre avant de construire.
       </h2>
       <p class="about-lead">
        J’aime comprendre ce qui se passe sous le capot.
@@ -480,7 +429,7 @@
      <div class="section-heading">
       <div>
        <h2>
-        Ce que je mets en pratique.
+        Mes outils. Ma pratique.
        </h2>
       </div>
       <p>
@@ -564,7 +513,7 @@
      <div class="section-heading">
       <div>
        <h2>
-        Des acquis vérifiables.
+        Continuer à apprendre.
        </h2>
       </div>
       <a class="textlink" href="projet/certif/certifications.html">
@@ -627,7 +576,7 @@
     <div class="wrap contact-grid">
      <div>
       <h2>
-       Une opportunité en Python ou SOC ?
+       Et si on travaillait ensemble ?
       </h2>
       <p>
        Je recherche une opportunité junior en Python, IT ou cybersécurité défensive. Parlons de votre équipe et de ses besoins.
@@ -674,22 +623,20 @@
   </main>
   <footer class="footer">
    <div class="wrap footer__inner">
-    <a aria-label="Retour en haut" class="monogram" href="#top">
-     sd
-     <span>
-      _
-     </span>
+    <a class="footer-name" href="#top">
+     Sofiane Dehimi.
     </a>
-    <span>
-     ©
-     <span id="yearNow">
-      2026
+    <div>
+     <span>
+      Python &amp; cybersécurité défensive
      </span>
-     Sofiane Dehimi
-    </span>
-    <span>
-     Python, Linux et curiosité.
-    </span>
+     <span>
+      ©
+      <span id="yearNow">
+       2026
+      </span>
+     </span>
+    </div>
     <a href="#top">
      Retour en haut
     </a>

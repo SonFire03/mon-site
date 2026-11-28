@@ -8,7 +8,7 @@ Portfolio personnel Python, Linux et cybersécurité défensive. Site statique e
 
 ## Design et contenu
 
-Identité encre et vert lime, typographie lisible et accueil centré sur une capture réelle d’IronAudit. Six projets filtrables, captures IronAudit et Sofiane Cloud, parcours, compétences, badges vérifiables et formulaire de contact. Les autres projets présentent leurs étapes sans simuler une interface ni des mesures.
+Identité éditoriale : papier blanc bleuté, encre violette, accent vermillon, Fraunces et DM Sans. Accueil centré sur le nom et le portrait, sélection de projets sur fond sombre, parcours, compétences et contact sur papier clair. Thèmes clair et sombre persistants sur toutes les pages. Six projets filtrables, captures IronAudit et Sofiane Cloud, parcours, compétences, badges vérifiables et formulaire de contact. Les autres projets présentent leurs étapes sans simuler une interface ni des mesures.
 
 Les études de cas et leurs liens sont conservés. Le CV d’une page est reconstitué exclusivement à partir des informations du portfolio ; sa source modifiable est `cv.html`.
 
@@ -18,8 +18,8 @@ Les études de cas et leurs liens sont conservés. Le CV d’une page est recons
 - `recruiter.html` : lecture synthétique pour le recrutement.
 - `cv.html`, `assets/CV_Sofiane_Dehimi.pdf` : source imprimable et CV téléchargeable.
 - `css/main.css` : composants des pages détaillées.
-- `css/redesign.css` : identité des pages détaillées.
-- `css/hallmark/` : tokens, base accessible et nouvelle présentation de l’accueil, isolée des pages détaillées.
+- `css/studio.css` : identité commune à l’accueil et à toutes les pages détaillées, responsive et thèmes.
+- `css/redesign.css`, `css/hallmark/` : anciennes présentations conservées, non chargées.
 - `js/main.js` : navigation, filtres, contact, certifications et navigation clavier Ctrl/Cmd+K.
 - `projet/` : études de cas, certifications et parcours.
 - `scripts/` : contrôles des liens et tests navigateur.

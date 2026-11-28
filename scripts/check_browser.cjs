@@ -5,7 +5,7 @@ const fs = require('node:fs');
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || undefined,headless:true,args:['--no-sandbox']});
  const page=await browser.newPage(); const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base=process.env.PORTFOLIO_URL || 'http://127.0.0.1:8765/';
- for(const width of [360,390,768,1440]){
+ for(const width of [320,360,390,768,1440,1920]){
   await page.setViewportSize({width,height:900});await page.goto(base);await page.evaluate(()=>document.fonts.ready);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Homepage overflow ${width}`);
   assert.equal(await page.locator('.work-card:visible').count(),6);
@@ -25,6 +25,7 @@ const fs = require('node:fs');
  }
  await page.goto(base+'projet/certif/certifications.html?filter=tryhackme');assert.equal(await page.locator('.cert:visible:not([data-source=tryhackme])').count(),0);
  await page.locator('#certSearch').fill('zzzz-nonexistent');assert.equal(await page.locator('.cert:visible').count(),0);
+ await page.goto(base+'projet/ironaudit/index.html');await page.setViewportSize({width:1440,height:900});await page.locator('#themeToggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.goto(base);assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.goto(base+'projet/ironaudit/index.html');await page.locator('#themeToggle').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  const nojs=await browser.newContext({javaScriptEnabled:false});const np=await nojs.newPage();await np.goto(base);assert.equal(await np.locator('.work-card:visible').count(),6);
- await page.goto(base+'projet/mini-soc-dashboard/index.html');await page.keyboard.press('Control+k');assert(await page.locator('#cmdPalette').isVisible());await page.locator('#cmdInput').fill('zzzz');await page.keyboard.press('Tab');assert.equal(await page.locator('#cmdInput').evaluate(e=>e===document.activeElement),true);await page.keyboard.press('Escape');assert(!(await page.locator('#cmdPalette').isVisible()));assert.deepEqual(errors,[]);console.log('PASS: 4 viewport sizes, project filters, mobile menu, mocked contact success/error, all secondary pages, certification filters, no-JS content, no JS errors.');await browser.close();
+ await page.goto(base+'projet/mini-soc-dashboard/index.html');await page.keyboard.press('Control+k');assert(await page.locator('#cmdPalette').isVisible());await page.locator('#cmdInput').fill('zzzz');await page.keyboard.press('Tab');assert.equal(await page.locator('#cmdInput').evaluate(e=>e===document.activeElement),true);await page.keyboard.press('Escape');assert(!(await page.locator('#cmdPalette').isVisible()));assert.deepEqual(errors,[]);console.log('PASS: 6 viewport sizes, project filters, mobile menu, mocked contact success/error, all secondary pages, certification filters, no-JS content, persistent themes, no JS errors.');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
